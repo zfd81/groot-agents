@@ -1,0 +1,55 @@
+<style>
+  @page {
+    size: A4;
+    margin: 2.2cm 2cm 2.2cm 2cm;
+    @bottom-center {
+      content: "第 " counter(page) " 页 / 共 " counter(pages) " 页";
+      font-size: 8.5pt;
+      color: var(--ow-muted);
+      font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+    }
+  }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.7;
+    color: var(--ow-text);
+  }
+  .kicker { font-size: 9pt; letter-spacing: .18em; color: var(--ow-accent); margin-bottom: 6pt; }
+  h1 { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif; font-size: 22pt; color: var(--ow-primary); margin: 0 0 6pt; padding-bottom: 8pt; border-bottom: 2.2pt solid var(--ow-primary); }
+  .subtitle { color: var(--ow-muted); font-size: 10pt; margin-bottom: 14pt; }
+  .summary { background: var(--ow-row-alt); border-left: 3pt solid var(--ow-accent); padding: 8pt 10pt; margin: 0 0 16pt; }
+  section { margin-top: 16pt; }
+  h2 { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif; font-size: 13pt; color: var(--ow-primary); border-left: 4pt solid var(--ow-accent); padding-left: 8pt; margin: 0 0 8pt; }
+  p { margin: 0 0 8pt; text-align: justify; }
+  ul { margin: 0 0 10pt 18pt; padding: 0; }
+  li { margin-bottom: 4pt; }
+  table { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin: 6pt 0 12pt; table-layout: fixed; }
+  th { background: var(--ow-primary); color: #fff; text-align: left; padding: 5pt 7pt; font-weight: 600; }
+  td { padding: 5pt 7pt; border-bottom: .6pt solid #c8d4e0; vertical-align: top; }
+  tr:nth-child(even) td { background: var(--ow-row-alt); }
+</style>
+<div class="doc">
+  {% if kicker|default("", true) %}<div class="kicker">{{ kicker|e }}</div>{% endif %}
+  <h1>{{ title|default("", true)|e }}</h1>
+  {% if subtitle|default("", true) %}<div class="subtitle">{{ subtitle|e }}</div>{% endif %}
+  {% if summary|default("", true) %}<div class="summary">{{ summary|e }}</div>{% endif %}
+  {% for s in sections|default([], true) %}
+  {% if s %}
+  <section>
+    {% if s.heading|default("", true) %}<h2>{{ s.heading|e }}</h2>{% endif %}
+    {% for p in s.paragraphs|default([], true) %}<p>{{ p|e }}</p>{% endfor %}
+    {% set bullets = s.bullets|default([], true) %}
+    {% if bullets %}<ul>{% for b in bullets %}<li>{{ b|e }}</li>{% endfor %}</ul>{% endif %}
+    {% set t = s.table|default({}, true) %}
+    {% set headers = t.headers|default([], true) %}
+    {% if headers %}
+    <table>
+      <thead><tr>{% for h in headers %}<th>{{ h|e }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for r in t.rows|default([], true) %}<tr>{% for c in r %}<td>{{ c|e }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+    </table>
+    {% endif %}
+  </section>
+  {% endif %}
+  {% endfor %}
+</div>

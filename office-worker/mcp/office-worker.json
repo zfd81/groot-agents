@@ -1,0 +1,21 @@
+{
+  "name": "office-worker",
+  "type": "stdio",
+  "description": "本地文档生成 MCP（Word / Excel / PDF）",
+  "isActive": true,
+  "error_policy": "report",
+  "timeout_seconds": 300,
+  "command": "/bin/sh",
+  "args": [
+    "-c",
+    "mkdir -p \"__DOC_OUTPUT_DIR__\" && cd \"__DOC_OUTPUT_DIR__\" && exec \"__OWI_BIN__\""
+  ],
+  "env": {
+    "OFFICE_WORKER_ALLOWED_DIR": "__DOC_OUTPUT_DIR__"
+  },
+  "tools": [
+    {"name": "create_word"},
+    {"name": "create_excel"},
+    {"name": "render_document"}
+  ]
+}

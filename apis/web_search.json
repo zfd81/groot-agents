@@ -1,0 +1,38 @@
+{
+  "name": "web_search",
+  "description": "用 Groot 的 web-search 插件搜索公开网页，返回 title/url/snippet/resolved 结果列表，返回条数固定为 20。query 必须非空。resolved=false 的链接是 Google 跳转壳，不能直接抓取。参数非法返回 400，插件或上游不可用返回 503，错误信息在 content 中。",
+  "url": "__GROOT_URL__/plugins/web-search",
+  "method": "POST",
+  "auth": {
+    "type": "bearer",
+    "token": "$${GROOT_API_KEY}"
+  },
+  "timeout": 30,
+  "maxResponseSize": 51200,
+  "body": {
+    "query": "${query}",
+    "gl": "${gl}",
+    "hl": "${hl}",
+    "num": 20
+  },
+  "parameters": [
+    {
+      "name": "query",
+      "type": "string",
+      "required": true,
+      "description": "非空搜索关键词，保留专有名词原文，支持 Google 搜索语法如 site:example.com"
+    },
+    {
+      "name": "gl",
+      "type": "string",
+      "default": "us",
+      "description": "搜索地区代码，如 us、cn；默认 us"
+    },
+    {
+      "name": "hl",
+      "type": "string",
+      "default": "en",
+      "description": "结果语言代码，如 en、zh-CN；默认 en"
+    }
+  ]
+}

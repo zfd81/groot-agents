@@ -1,0 +1,13 @@
+{
+  "name": "weather_current",
+  "description": "查询指定地点的当前实况：温度、体感、天气现象、湿度、风、气压、能见度、UV，返回 location 与 current。适合回答“现在/今天此刻”的天气。q 无效返回 400，Key 无效返回 401。",
+  "url": "https://api.weatherapi.com/v1/current.json?q=${q}&aqi=no&lang=${lang}",
+  "method": "GET",
+  "auth": {"type": "api_key", "key": "key", "value": "$${WEATHERAPI_KEY}", "position": "query"},
+  "timeout": 15,
+  "maxResponseSize": 16384,
+  "parameters": [
+    {"name": "q", "type": "string", "required": true, "description": "地点：城市名（中英文）、坐标（纬度,经度）或邮编"},
+    {"name": "lang", "type": "string", "default": "zh", "description": "天气描述语言代码，默认 zh（简体中文），英文用 en"}
+  ]
+}

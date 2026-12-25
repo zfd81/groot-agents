@@ -1,0 +1,7 @@
+.groot-agent.yaml
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.DS_Store
+.superpowers/
