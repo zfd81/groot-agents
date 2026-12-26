@@ -101,3 +101,21 @@
 - 技能必须可升级：各 `SKILL.md` 顶部记录来源与锁定 commit；`oryx/README.md` 第 8 节记录来源、
   适配改动与升级步骤；`docs/superpowers/scripts/oryx-skills-upstream.sh` 可拉取上游最新版本并与
   当前适配版做只读 diff，供人工合并。
+
+## 2026-12-26 修订：按新资产契约移除 agent.md 正文的委派内容
+
+背景：更新后的 `groot-agent-dev` 契约要求**委派只在 `agent.md` frontmatter 的 `agents` 声明**，
+正文禁止写 `call_agent`、`agent_name`/`task`、可委派名单、按场景交给哪个 Agent 的路由说明、
+「委派要求」等；Groot 会根据 `agents` 自动挂载 `call_agent` 并追加委派说明。
+
+改动：
+
+- `oryx/agent.md` 保留 frontmatter `agents: [office-worker, researcher, weather]`。
+- 删除正文中的「可委派的 Agent」名单、「委派要求」整节、`call_agent`/`task` 调用说明、
+  按场景委派 `weather`/`researcher`/`office-worker` 的路由，以及委派结果/失败相关表述。
+- `description` 改为只描述自身定位（入口型协作助手 + 三个 Skill），不再列具体委派对象。
+- 保留自身职责边界、三个 Skill 的触发与边界判断、语言规则、直接回答规则、输出要求与约束；
+  「忠实于用户原话、保留原始关键词」改写为通用的输出/转述约束，不涉及委派机制。
+- `skills/` 不变（新契约的禁止项针对 `agent.md` 正文；Skill 中的能力降级说明保留）。
+
+验证：`./ga check oryx`、`./ga deploy oryx`，部署后重启 Groot 生效；重启后按第 6 节做冒烟与真实对话。
