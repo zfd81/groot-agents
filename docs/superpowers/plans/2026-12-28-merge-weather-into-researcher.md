@@ -265,9 +265,10 @@ test ! -d weather && echo removed
 ./ga check
 ./ga deploy --dry-run researcher apis
 ./ga deploy researcher apis
+./ga deploy oryx
 ```
 
-Expected: `已删除` 与 `removed`；`./ga check`（全部 Agent）`结果: 通过`；dry-run 不写文件，清单含 `researcher` 与 apis 且不含 `README.md`；正式部署输出 `已同步 apis` 与 `已部署 Agent: researcher`。
+Expected: `已删除` 与 `removed`；`./ga check`（全部 Agent）`结果: 通过`；dry-run 不写文件，清单含 `researcher` 与 apis 且不含 `README.md`；正式部署输出 `已同步 apis` 与 `已部署 Agent: researcher`；`./ga deploy oryx` 输出 `已部署 Agent: oryx`（委派名单改动必须一起部署，否则已部署的 oryx 仍挂着 `weather`）。
 
 - [ ] **Step 4: 重启 Groot（必须，由用户确认执行）**
 
