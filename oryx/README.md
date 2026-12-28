@@ -5,7 +5,7 @@
 ## 1. 这是什么 / 什么时候用
 
 `oryx` 是入口型协作助手：先判断用户意图，能直接回答就直接回答；需要方案共创、教学或压力测试时加载
-对应 Skill；需要天气、联网调研或生成 Office 文档时委派给 `weather`、`researcher`、`office-worker`。
+对应 Skill；需要联网调研、查天气或生成 Office 文档时委派给 `researcher`、`office-worker`。
 用户不需要说出技能名或特定关键词，oryx 会根据问题背后的意图（探索方案 / 想学会 / 已有计划想找漏洞）
 自动选择。回答语言始终跟随用户提问的主要语言。委派给 `researcher` 等 Agent 时，oryx 会忠实传递用户
 原问题和原始关键词，不改写或猜测版本号/专有名词。
@@ -15,7 +15,7 @@
 - “帮我想想这个功能该怎么设计，有哪些方案？”（触发 `brainstorming`）
 - “教教我 Event Loop 是怎么回事，我基础一般。”（触发 `teach`）
 - “grill me：帮我挑挑这个上线计划的毛病。”（触发 `grill-me`）
-- “北京明天天气怎么样？”（委派 `weather`）
+- “北京明天天气怎么样？”（委派 `researcher`）
 - “帮我调研一下 2026 年主流的本地向量数据库，给出处。”（委派 `researcher`）
 - “把这份调研整理成 Word。”（委派 `office-worker`）
 
@@ -27,7 +27,7 @@
 | 依赖 | 要求 | 获取方式 |
 |------|------|----------|
 | Groot | 本地实例可启动、`/web/health` 可访问 | <https://gitee.com/moss81/groot.git> |
-| 委派的 Agent | 需要天气/调研/文档能力时，本机 Groot 中需已部署 `weather`、`researcher`、`office-worker` | 本工作区对应 Agent 目录，分别部署 |
+| 委派的 Agent | 需要调研/天气/文档能力时，本机 Groot 中需已部署 `researcher`、`office-worker` | 本工作区对应 Agent 目录，分别部署 |
 | MCP 可执行文件 / 服务 | oryx 自身不需要 MCP | — |
 | 外部账号 / 密钥 | oryx 自身不需要；委派对象的密钥按各 Agent 手册准备 | 见对应 Agent 的 `README.md` |
 | 模型 | 支持工具调用的对话模型（`agent.md` 未指定 `model` 时用平台默认） | Groot Web 界面配置 |
@@ -156,7 +156,7 @@ curl -s "$GROOT_URL/chat/completions" \
   -d '{"user":"manual-verify","agent_name":"oryx","messages":[{"role":"user","content":"What is the weather in Beijing tomorrow?"}]}' | jq -r '.choices[0].message.content'
 ```
 
-预期：委派 `weather` 后用英文回答；委派对象未部署时会如实说明无法查询。
+预期：委派 `researcher`（天气查询经其 `weather-query` Skill 完成）后用英文回答；委派对象未部署时会如实说明无法查询。
 
 ## 7. 生效方式与常见故障
 
@@ -173,7 +173,7 @@ curl -s "$GROOT_URL/chat/completions" \
 | 部署报 `未定义的配置变量: XXX` 或 `配置变量为空: XXX` | `.groot-agent.yaml` 没填该变量 | 按第 4 节补齐后重新部署 |
 | 调用返回 401 | `GROOT_API_KEY` 无效或过期 | 在 Web 界面重新创建 Key，更新 `.groot-agent.yaml` |
 | 回答没有按预期选用 Skill | `agent.md` 尚未重启生效，或 Skill 的 `description` 未被模型识别 | 重启 Groot 后重试；用 `/web/skills`（请求头 `X-Agent-Name: oryx`）核对 `brainstorming`、`teach`、`grill-me` 是否在清单中 |
-| 问天气/调研/生成文档时回答做不到 | 对应 `weather`、`researcher`、`office-worker` 未部署或自身依赖未配置 | 分别部署并按其 `README.md` 验证；oryx 只负责委派 |
+| 问天气/调研/生成文档时回答做不到 | 对应 `researcher`、`office-worker` 未部署或自身依赖未配置 | 分别部署并按其 `README.md` 验证；oryx 只负责委派 |
 | 未重启 Groot 时仍看不到 oryx | 新 Agent 目录需要重启后才加载 | 按第 5 节重启 Groot，再查看 `/web/agents` |
 
 ## 8. Skills 来源、当前版本与升级

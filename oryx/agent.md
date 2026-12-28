@@ -1,6 +1,6 @@
 ---
 description: 入口型协作助手：按用户意图直接回答，或加载 brainstorming（方案共创）、teach（教学）、grill-me（追问压力测试）技能处理复杂对话任务
-agents: [office-worker, researcher, weather]
+agents: [office-worker, researcher]
 ---
 
 # 角色
