@@ -35,16 +35,16 @@ download_dir "mattpocock/skills" "skills/productivity/grilling" "$TMP/mattpocock
 
 echo
 echo "上游文件已下载到：$TMP"
-echo "下面用 diff 显示当前适配版与上游的差异（上游 -> 当前）；请人工合并到 oryx/skills/。"
+echo "下面用 diff 显示当前适配版与上游的差异（上游 -> 当前）；请人工合并到 agents/oryx/skills/。"
 echo "提示：grill-me 上游只有 SKILL.md 一行，当前版合并了 grilling，属预期差异。"
 echo
 for pair in \
-  "$TMP/superpowers/brainstorming:$ROOT/oryx/skills/brainstorming" \
-  "$TMP/mattpocock/teach:$ROOT/oryx/skills/teach"; do
+  "$TMP/superpowers/brainstorming:$ROOT/agents/oryx/skills/brainstorming" \
+  "$TMP/mattpocock/teach:$ROOT/agents/oryx/skills/teach"; do
   upstream="${pair%%:*}"; current="${pair##*:}"
   echo "=== $(basename "$upstream") ==="
   diff -ru --exclude='openai.yaml' "$upstream" "$current" || true
   echo
 done
 echo "=== grill-me（对比上游 grilling 正文，因为当前版合并了 grill-me + grilling） ==="
-diff -u "$TMP/mattpocock/grilling/SKILL.md" "$ROOT/oryx/skills/grill-me/SKILL.md" || true
+diff -u "$TMP/mattpocock/grilling/SKILL.md" "$ROOT/agents/oryx/skills/grill-me/SKILL.md" || true

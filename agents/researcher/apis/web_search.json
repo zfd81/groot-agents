@@ -1,7 +1,7 @@
 {
   "name": "web_search",
   "description": "用 Groot 的 web-search 插件搜索公开网页，返回 title/url/snippet/resolved 结果列表，返回条数固定为 20。query 必须非空。resolved=false 的链接是 Google 跳转壳，不能直接抓取。参数非法返回 400，插件或上游不可用返回 503，错误信息在 content 中。",
-  "url": "__GROOT_URL__/plugins/web-search",
+  "url": "$${GROOT_URL}/plugins/web-search",
   "method": "POST",
   "auth": {
     "type": "bearer",

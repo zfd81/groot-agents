@@ -1,7 +1,12 @@
-.groot-agent.yaml
 __pycache__/
 *.py[cod]
 .pytest_cache/
 .env
 .DS_Store
 .superpowers/
+.groot-dev.yaml
+.venv/
+_tests/.venv/
+models/
+plugins/*/config.yaml
+plugins/*/config.json
